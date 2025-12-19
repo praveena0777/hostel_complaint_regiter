@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hostel Complaint Register</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f2f2f2;
+}
+.container {
+    width: 450px;
+    margin: 40px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px gray;
+}
+h2 {
+    text-align: center;
+}
+input, textarea, select, button {
+    width: 100%;
+    padding: 8px;
+    margin: 5px 0;
+}
+button {
+    background: #007bff;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+button:hover {
+    background: #0056b3;
+}
+.complaint {
+    background: #eee;
+    padding: 10px;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Hostel Complaint Register</h2>
+
+    <h3>Register Complaint</h3>
+    <input type="text" id="sid" placeholder="Student ID">
+    <select id="type">
+        <option value="">Select Complaint Type</option>
+        <option>Water</option>
+        <option>Electricity</option>
+        <option>Food</option>
+        <option>Cleanliness</option>
+        <option>Others</option>
+    </select>
+    <textarea id="desc" placeholder="Complaint Description"></textarea>
+    <button onclick="addComplaint()">Submit Complaint</button>
+
+    <h3>All Complaints</h3>
+    <div id="complaintList"></div>
+</div>
+
+<script>
+let complaints = JSON.parse(localStorage.getItem("complaints")) || [];
+
+function saveData() {
+    localStorage.setItem("complaints", JSON.stringify(complaints));
+}
+
+function addComplaint() {
+    let sid = document.getElementById("sid").value;
+    let type = document.getElementById("type").value;
+    let desc = document.getElementById("desc").value;
+
+    if (sid === "" || type === "" || desc === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    let complaint = {
+        studentId: sid,
+        type: type,
+        description: desc,
+        status: "Pending", 
+        Date: new Date(). toLocaleString()
+    };
+
+    complaints.push(complaint);
+    saveData();
+    displayComplaints();
+    alert("Complaint Registered");
+
+    document.getElementById("sid").value = "";
+    document.getElementById("type").value = "";
+    document.getElementById("desc").value = "";
+}
+
+function displayComplaints() {
+    let list = document.getElementById("complaintList");
+    list.innerHTML = "";
+
+    complaints.forEach((c, index) => {
+        list.innerHTML += `
+        <div class="complaint">
+            <b>Student ID:</b> ${c.studentId}<br>
+            <b>Type:</b> ${c.type}<br>
+            <b>Description:</b> ${c.description}<br>
+            <b>Status:</b> ${c.status}
+        </div>
+        `;
+    });
+}
+
+displayComplaints();
+</script>
+
+</body>
+</html>
